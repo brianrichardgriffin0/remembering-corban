@@ -1,15 +1,11 @@
 const opening = document.querySelector('#gallery-opening');
 const continuation = document.querySelector('#gallery-more');
-// The opening mosaic uses the tile positions from the original gallery.
+// The opening mosaic starts with four unique photos, followed by the original arrangement.
 const openingBoxes = [
-  [0.0, 0.0, 203.0, 370.0],
-  [208.0, 0.0, 204.0, 370.0],
-  [0.0, 375.0, 412.0, 232.0],
-  [417.0, 0.0, 493.0, 277.0],
-  [417.0, 282.0, 244.0, 325.0],
-  [666.0, 282.0, 244.0, 325.0],
-  [915.0, 0.0, 535.0, 301.0],
-  [915.0, 306.0, 535.0, 301.0],
+  [0, 0, 340, 607],
+  [345, 0, 640, 301],
+  [990, 0, 460, 607],
+  [345, 306, 640, 301],
   [0.0, 612.299, 132.0, 291.0],
   [137.0, 612.299, 518.0, 291.0],
   [0.0, 908.299, 655.0, 274.0],
