@@ -1,4 +1,4 @@
-:root{color-scheme:light;--ink:#161616;--muted:#515151;--surface:#f0f0f0;--line:#ddd;font:100%/1.55 system-ui,sans-serif}
+:root{color-scheme:light;--ink:#161616;--muted:#515151;--surface:#f0f0f0;--leaf:#97c08a;--line:#ddd;font:100%/1.55 system-ui,sans-serif}
 *{box-sizing:border-box}
 body{margin:0;color:var(--ink);background:#fff;min-height:100vh;display:flex;flex-direction:column}
 a{color:inherit;text-underline-offset:.2em}
@@ -10,7 +10,8 @@ nav,.links,.actions{display:flex;flex-wrap:wrap;justify-content:center;gap:.65re
 nav{padding:0 1rem}
 nav a,.gallery-entry{width:12.8rem}
 :is(nav a,.gallery-entry,.upload .actions a,button:not(.tile)){max-width:100%;border:0;border-radius:999px;background:var(--surface);color:#616161;font:inherit;font-size:1.05rem;text-decoration:none;padding:.65rem 1rem;cursor:pointer}
-:is(nav a,.gallery-entry,.upload .actions a,button:not(.tile)):hover:not(:disabled),nav a[aria-current]{background:#e6e6e6;text-decoration:underline}
+nav a[aria-current]{background:#e6e6e6;text-decoration:underline}
+:is(nav a,.gallery-entry,.upload .actions a,button:not(.tile)):is(:hover,:focus-visible):not(:disabled){background:var(--leaf);color:#283a28;text-decoration:underline}
 main{flex:1;width:min(100%,1120px);margin:0 auto;padding:clamp(1rem,4vw,3rem)}
 main.gallery-page{width:100%;max-width:none;padding:0 0 2rem}
 h1{line-height:1.15;font-weight:500;margin:0 0 1.2rem;font-size:clamp(1.8rem,4vw,2.8rem)}
