@@ -39,7 +39,11 @@ form button{justify-self:start;margin-top:.5rem}
 .sr-only,.skip:not(:focus){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .skip:focus{position:absolute;z-index:2;background:#fff;padding:.5rem}
 
-#gallery{text-align:left}
+#gallery{max-width:1450px;margin-inline:auto;text-align:left}
+#gallery-opening:empty,#gallery-more:empty{display:none}
+/* Keep thumbnails bounded if a cached gallery script inserts tiles directly. */
+#gallery:has(> .tile){display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+#gallery > .tile{aspect-ratio:1}
 #gallery-opening{position:relative;aspect-ratio:1450 / 1733;margin-bottom:5px}
 #gallery-opening .tile{position:absolute;left:var(--x);top:var(--y);width:var(--w);height:var(--h)}
 #gallery-more{--columns:4}
@@ -57,6 +61,7 @@ form button{justify-self:start;margin-top:.5rem}
   header{padding-bottom:1.1rem}
   nav{gap:.4rem}
   nav a{width:auto;flex:0 1 auto;font-size:.875rem;padding:.45rem .75rem}
+  #gallery:has(> .tile){grid-template-columns:repeat(2,minmax(0,1fr))}
   #gallery-more,#gallery-opening{--columns:2;display:grid;grid-template-columns:repeat(var(--columns),minmax(0,1fr));grid-auto-rows:5px;grid-auto-flow:dense}
   #gallery-opening{aspect-ratio:auto;margin-bottom:0}
   #gallery-opening .tile{position:relative;inset:auto;width:calc(100% - 5px);height:auto;margin-bottom:5px}

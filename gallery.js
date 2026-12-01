@@ -100,7 +100,7 @@ function appendBatch() {
       const thumb = item.kind === 'Photo' ? item.src : item.poster;
       if (thumb) {
         const preview = image(thumb, '');
-        preview.loading = 'lazy';
+        preview.loading = index < 8 ? 'eager' : 'lazy';
         preview.decoding = 'async';
         tile.append(preview);
       }
@@ -144,12 +144,13 @@ function sizeTiles() {
   const gap = 5;
   const cell = (continuation.clientWidth - (columns - 1) * gap) / columns;
   const mobile = columns === 2;
+  const maxHeight = mobile ? 360 : 520;
   const tiles = mobile ? document.querySelectorAll('#gallery .tile') : continuation.children;
   for (const tile of tiles) {
     const wide = tile.classList.contains('wide');
     const span = wide && (!mobile || tile.classList.contains('memory')) ? 2 : 1;
     const width = cell * span + gap * (span - 1);
-    const height = Math.max(85, width / Number(tile.dataset.ratio));
+    const height = Math.min(maxHeight, Math.max(85, width / Number(tile.dataset.ratio)));
     tile.style.gridRowEnd = `span ${Math.round((height + gap) / gap)}`;
   }
 }
