@@ -8,8 +8,8 @@ header{background:#fff;text-align:center;padding:0 0 1.9rem}
 .brand img{display:block;width:100%;height:auto}
 nav,.links,.actions{display:flex;flex-wrap:wrap;justify-content:center;gap:.65rem 1.25rem}
 nav{padding:0 1rem}
-nav a{width:12.8rem;max-width:100%;border-radius:999px;background:#f0f0f0;color:#616161;font-size:1.05rem;text-decoration:none;padding:.65rem .85rem}
-nav a:hover,nav a[aria-current]{background:#e6e6e6;text-decoration:underline}
+nav a,.gallery-entry{width:12.8rem;max-width:100%;border-radius:999px;background:#f0f0f0;color:#616161;font-size:1.05rem;text-decoration:none;padding:.65rem .85rem}
+nav a:hover,.gallery-entry:hover,nav a[aria-current]{background:#e6e6e6;text-decoration:underline}
 main{flex:1;width:min(100%,1120px);margin:0 auto;padding:clamp(1rem,4vw,3rem)}
 main.gallery-page{width:100%;max-width:none;padding:0 0 2rem}
 h1{line-height:1.15;font-weight:500;margin:0 0 1.2rem;font-size:clamp(1.8rem,4vw,2.8rem)}
@@ -60,7 +60,7 @@ form button{justify-self:start;margin-top:.5rem}
   .brand{margin:1.6rem auto 1rem}
   header{padding-bottom:1.1rem}
   nav{gap:.4rem}
-  nav a{width:auto;flex:0 1 auto;font-size:.875rem;padding:.45rem .75rem}
+  nav a,.gallery-entry{width:auto;flex:0 1 auto;font-size:.875rem;padding:.45rem .75rem}
   #gallery:has(> .tile){grid-template-columns:repeat(2,minmax(0,1fr))}
   #gallery-more,#gallery-opening{--columns:2;display:grid;grid-template-columns:repeat(var(--columns),minmax(0,1fr));grid-auto-rows:5px;grid-auto-flow:dense}
   #gallery-opening{aspect-ratio:auto;margin-bottom:0}
