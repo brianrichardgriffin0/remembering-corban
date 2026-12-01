@@ -1,4 +1,33 @@
-const gallery = document.querySelector('#gallery');
+const opening = document.querySelector('#gallery-opening');
+const continuation = document.querySelector('#gallery-more');
+// The opening mosaic uses the tile positions from the original gallery.
+const openingBoxes = [
+  [0.0, 0.0, 203.0, 370.0],
+  [208.0, 0.0, 204.0, 370.0],
+  [0.0, 375.0, 412.0, 232.0],
+  [417.0, 0.0, 493.0, 277.0],
+  [417.0, 282.0, 244.0, 325.0],
+  [666.0, 282.0, 244.0, 325.0],
+  [915.0, 0.0, 535.0, 301.0],
+  [915.0, 306.0, 535.0, 301.0],
+  [0.0, 612.299, 132.0, 291.0],
+  [137.0, 612.299, 518.0, 291.0],
+  [0.0, 908.299, 655.0, 274.0],
+  [660.0, 612.299, 194.0, 345.0],
+  [859.0, 612.299, 194.0, 345.0],
+  [660.0, 962.299, 393.0, 220.0],
+  [1058.0, 612.299, 193.0, 345.0],
+  [1256.0, 612.299, 194.0, 345.0],
+  [1058.0, 962.299, 392.0, 220.0],
+  [0.0, 1187.644, 307.0, 545.0],
+  [312.0, 1187.644, 306.0, 545.0],
+  [623.0, 1187.644, 164.0, 291.0],
+  [792.0, 1187.644, 163.0, 291.0],
+  [623.0, 1483.644, 332.0, 249.0],
+  [960.0, 1187.644, 133.0, 264.0],
+  [1098.0, 1187.644, 352.0, 264.0],
+  [960.0, 1456.644, 490.0, 276.0],
+];
 const more = document.querySelector('#more');
 const viewer = document.querySelector('#viewer');
 const content = document.querySelector('#view-content');
@@ -55,7 +84,8 @@ function show(index) {
 
 function appendBatch() {
   const end = Math.min(shown + 48, archive.length);
-  const batch = document.createDocumentFragment();
+  const openingBatch = document.createDocumentFragment();
+  const nextBatch = document.createDocumentFragment();
   for (let index = shown; index < end; index += 1) {
     const item = archive[index];
     const tile = document.createElement('button');
@@ -76,7 +106,8 @@ function appendBatch() {
       }
       if (item.kind === 'Video') {
         const tag = document.createElement('span');
-        tag.textContent = 'Video';
+        tag.className = 'play-icon';
+        tag.setAttribute('aria-hidden', 'true');
         tile.append(tag);
       }
     }
@@ -86,12 +117,49 @@ function appendBatch() {
       viewer.showModal();
       document.querySelector('#close').focus();
     });
-    batch.append(tile);
+    const ratio = item.kind === 'Text' ? 2.4 : item.w / item.h;
+    tile.dataset.ratio = ratio;
+    if (ratio > 1.3) tile.classList.add('wide');
+    const box = openingBoxes[index];
+    if (box) {
+      const [x, y, width, height] = box;
+      tile.style.setProperty('--x', `${x / 14.5}%`);
+      tile.style.setProperty('--y', `${y / 17.33}%`);
+      tile.style.setProperty('--w', `${width / 14.5}%`);
+      tile.style.setProperty('--h', `${height / 17.33}%`);
+      openingBatch.append(tile);
+    } else {
+      nextBatch.append(tile);
+    }
   }
-  gallery.append(batch);
+  opening.append(openingBatch);
+  continuation.append(nextBatch);
+  sizeTiles();
   shown = end;
   more.hidden = shown >= archive.length;
 }
+
+function sizeTiles() {
+  const columns = Number(getComputedStyle(continuation).getPropertyValue('--columns'));
+  const gap = 5;
+  const cell = (continuation.clientWidth - (columns - 1) * gap) / columns;
+  const mobile = columns === 2;
+  const tiles = mobile ? document.querySelectorAll('#gallery .tile') : continuation.children;
+  for (const tile of tiles) {
+    const wide = tile.classList.contains('wide');
+    const span = wide && (!mobile || tile.classList.contains('memory')) ? 2 : 1;
+    const width = cell * span + gap * (span - 1);
+    const height = Math.max(85, width / Number(tile.dataset.ratio));
+    tile.style.gridRowEnd = `span ${Math.round((height + gap) / gap)}`;
+  }
+}
+
+let galleryWidth = 0;
+new ResizeObserver(([entry]) => {
+  if (entry.contentRect.width === galleryWidth) return;
+  galleryWidth = entry.contentRect.width;
+  sizeTiles();
+}).observe(continuation);
 
 more.addEventListener('click', appendBatch);
 document.querySelector('#close').addEventListener('click', () => viewer.close());
